@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 선생님을 위한 구글 AI 스튜디오 마스터 클래스</title>
+    <style>
+        /* 폰트 및 기본 스타일 */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-glow: #88c0d0;
+            --secondary-glow: #b48ead;
+            --accent-glow: #ebcb8b;
+            --bg-color: #1e2127;
+            --card-color: #2a2e37;
+            --text-color: #d8dee9;
+            --text-muted: #abb2bf;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* 헤더 스타일 */
+        .hero {
+            padding: 100px 20px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #23272f, #1a1d23);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+            opacity: 0.1;
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary-glow), var(--accent-glow), #a3be8c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(136, 192, 208, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: var(--text-muted);
+        }
+        
+        /* 네비게이션 */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(30, 33, 39, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--text-color);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5em;
+            color: var(--primary-glow);
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: -20px auto 50px;
+        }
+
+        /* 카드 스타일 (향상됨) */
+        .card {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: var(--primary-glow);
+        }
+        
+        .card h3 {
+            font-size: 1.8em;
+            color: var(--accent-glow);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card p {
+            font-size: 1.1em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* 카드 너비 조정 */
+            gap: 30px;
+        }
+
+        /* 아코디언 스타일 (향상됨) */
+        details {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        details:hover {
+            border-color: var(--secondary-glow);
+        }
+        details[open] {
+            border-color: var(--secondary-glow);
+            background-color: rgba(42, 46, 55, 0.5);
+        }
+        summary {
+            font-size: 1.2em;
+            font-weight: 500;
+            padding: 20px;
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+        summary:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        summary::after {
+            content: '＋';
+            position: absolute;
+            right: 20px;
+            font-size: 1.5em;
+            color: var(--secondary-glow);
+            transition: transform 0.3s ease;
+        }
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        .details-content {
+            padding: 0 20px 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+        .details-content p { margin-top: 15px; }
+
+        /* 코드 블록 */
+        pre {
+            background-color: #1a1d23;
+            color: #d8dee9;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95em;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* 강조 및 아이콘 */
+        strong, mark {
+            color: var(--accent-glow);
+            font-weight: 600;
+            background: none;
+        }
+        
+        /* 타임라인 스타일 (사용법 섹션) */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-glow), var(--secondary-glow));
+            border-radius: 2px;
+        }
+        .timeline-item {
+            margin-bottom: 40px;
+            padding-left: 50px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: attr(data-step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--card-color);
+            border: 2px solid var(--primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-glow);
+        }
+        .timeline-item h4 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--primary-glow);
+        }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #1a1d23;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 스크롤 애니메이션 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top 버튼 */
+        #to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+            z-index: 1001;
+        }
+        #to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        #to-top:hover {
+            transform: scale(1.1);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .hero p { font-size: 1.1em; }
+            h2 { font-size: 2em; }
+            nav a { padding: 8px 12px; }
+            .timeline::before { left: 5px; }
+            .timeline-item { padding-left: 30px; }
+            .timeline-item::before { width: 30px; height: 30px; left: -12px; font-size: 0.8em; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content fade-in">
+            <h1>Google AI Studio Master Class</h1>
+            <p>선생님의 상상력에 AI 기술을 더해, 혁신적인 수업 콘텐츠를 만드세요.</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-container">
+            <li><a href="#intro">🚀 AI 스튜디오란?</a></li>
+            <li><a href="#usage">🛠️ 핵심 사용법</a></li>
+            <li><a href="#use-cases">📚 교육 활용 사례</a></li>
+            <li><a href="#tips">💡 전문가 꿀팁</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <section id="intro">
+            <h2>🚀 AI 스튜디오란?</h2>
+            <p class="section-subtitle fade-in">
+                Google AI 스튜디오는 구글의 최신 AI 모델을 <strong>누구나 무료로, 가장 쉽게 체험</strong>하고 <br>활용할 수 있도록 만든 강력한 웹 기반 도구입니다.
+            </p>
+
+            <div class="grid">
+                <!-- 수정된 부분: Playground와 Build로 내용 재구성 -->
+                <div class="card fade-in">
+                    <h3>🛝 Playground</h3>
+                    <p style="margin-bottom: 10px; color: var(--primary-glow);">"구글의 다양한 AI를 실험해보는 운동장"</p>
+                    <p>최신 Gemini 모델, 이미지 생성 모델, 동영상 생성 모델, 음성 생성 모델, Live 모델 등을 자유롭게 사용해보고 테스트 할 수 있습니다.</p>
+                </div>
+                <div class="card fade-in">
+                    <h3>🏗️ Build</h3>
+                    <p style="margin-bottom: 10px; color: var(--primary-glow);">"구글의 다양한 AI를 활용해 앱을 만들고 실험해 볼 수 있는 공간"</p>
+                    <p>코딩 지식이 없어도 프롬프트 입력만으로 아이디어를 즉시 현실로 구현하고, AI 앱의 프로토타입을 제작하고 테스트할 수 있도록 지원합니다.</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 80px;">⚙️ 핵심 설정값 정복하기</h2>
+            <div class="fade-in">
+                <details>
+                    <summary>Model (모델 선택) : AI의 두뇌 선택하기</summary>
+                    <div class="details-content"><p>어떤 AI 두뇌(모델)를 사용할지 선택할 수 있습니다. 각 모델은 특징이 다르므로, 작업에 가장 적합한 모델을 고를 수 있습니다. <br>(예: 현재 가장 강력한 <strong>Gemini 1.5 Pro</strong> 또는 최신 모델 사용)</p></div>
+                </details>
+                <details>
+                    <summary>System Instruction : AI에게 역할(페르소나) 부여하기</summary>
+                    <div class="details-content"><p>"<strong>너는 10년차 초등 교사야.</strong>" 와 같이 AI에게 특정 역할을 부여하면, 해당 역할에 몰입하여 더욱 전문적이고 상황에 맞는 답변을 생성합니다.</p></div>
+                </details>
+                <details>
+                    <summary>Temperature (온도) : AI의 창의력 조절 스위치</summary>
+                    <div class="details-content">
+                        <p><strong>낮으면 (0에 가까우면):</strong> 정해진 사실 기반의 <strong>정확한 답변</strong>을 합니다. (예: 역사적 사실 요약) - 사실 기반 작업은 <strong>보통 0.5</strong></p>
+                        <p><strong>높으면 (1에 가까우면):</strong> 창의적이고 상상력이 풍부한 <strong>다양한 답변</strong>을 합니다. (예: 동화 이야기 만들기) - 창의적 작업은 <strong>보통 1.2</strong></p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Grounding with Google Search : 최신 정보로 AI 무장시키기</summary>
+                    <div class="details-content"><p>AI가 구글 검색 결과를 실시간으로 참고하여 <strong>더 정확하고 최신 정보가 반영된 답변</strong>을 생성합니다. (가짜뉴스 방지!)</p></div>
+                </details>
+                <details>
+                    <summary>Compare mode (비교 모드) : 최고의 답변 A/B 테스트</summary>
+                    <div class="details-content"><p>하나의 질문에 대해 <strong>여러 버전의 답변</strong>을 동시에 받아보고, 가장 좋은 것을 선택할 수 있습니다. (예: 쉬운 설명 vs 심화 설명)</p></div>
+                </details>
+            </div>
+        </section>
+
+        <section id="usage">
+            <h2>🛠️ 핵심 사용법: 아이디어를 현실로!</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in" data-step="1">
+                    <h4>Playground에서 아이디어 구체화</h4>
+                    <p>Playground를 이용하면 코딩 지식 없이도 전문가 수준의 웹 자료를 기획할 수 있습니다. 핵심은 '역할 부여'와 '구체적인 요구'입니다.</p>
+                    <pre><code># 프롬프트 예시 #
+너는 최고의 교육용 웹 개발자야.
+내가 제공하는 자료를 바탕으로 학생(교사, 학부모 등)들을 위한 결과물(웹문서, 인포그래픽, 퀴즈 등)을 하나의 html 파일로 만들어줘.
+디자인은 매우 세련되게, 그리고 사용자가 클릭하거나 움직일 수 있는 인터랙티브한 요소를 풍부하게 넣어줘.</code></pre>
+                </div>
+                <div class="timeline-item fade-in" data-step="2">
+                    <h4>Build에서 나만의 AI앱 만들기</h4>
+                    <p><strong>1. Showcase 활용:</strong> 다른 사람이 만든 앱을 보며 "이 앱을 기반으로 만들 수 있는 앱에 대한 아이디어를 줘." 와 같이 영감을 얻을 수 있습니다.</p>
+                    <p><strong>2. 직접 제작:</strong> "교사들이 자료를 입력하면 시험 문제를 제작하는 앱을 만들어줘." 처럼 대화하듯 요구사항을 설명하고, AI가 만든 결과물을 계속 수정·보완하며 앱을 완성합니다. <mark>한 번에 완벽한 앱은 만들 수 없으니, 꾸준한 소통이 중요합니다.</mark></p>
+                </div>
+                <div class="timeline-item fade-in" data-step="3">
+                    <h4>결과물 공유 및 활용</h4>
+                    <p><strong>1. 웹 자료:</strong> 생성된 HTML 코드를 메모장에 붙여넣고 `00.html`로 저장하면 바로 웹 자료가 됩니다. 수정하고 싶을 땐 메모장에서 텍스트를 고치고 저장하면 끝!</p>
+                    <p><strong>2. AI앱 공유:</strong> 완성된 앱은 'Share' 기능을 통해 링크로 간단하게 공유할 수 있습니다. (단, 더 많은 사람이 사용하려면 '배포' 과정이 필요하며, 구글 클라우드 계정이 필요할 수 있습니다.)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="use-cases">
+            <h2>📚 교육 현장 활용 사례</h2>
+            <div class="grid">
+                <div class="card fade-in"><h3>📄 수업 안내 웹문서</h3><p>수업 안내, 프로젝트 설명 등 복잡한 내용을 시각적으로 깔끔한 웹문서로 만들어 공유</p></div>
+                <div class="card fade-in"><h3>📊 인포그래픽</h3><p>복잡한 과학 원리, 역사적 사건 흐름도 등을 한눈에 들어오는 인포그래픽으로 제작하여 학생들의 이해를 돕기</p></div>
+                <div class="card fade-in"><h3>🧪 가상 실험 시뮬레이션</h3><p>삼투압의 원리, 수요와 공급의 법칙 등 추상적인 개념을 학생들이 직접 조작해보는 가상 실험 콘텐츠를 제작</p></div>
+                <div class="card fade-in"><h3>📈 학급 대시보드</h3><p>우리 반 독서 기록, 행사 참여 현황 등 데이터를 입력하면 한눈에 볼 수 있는 동적 대시보드를 제작</p></div>
+                <div class="card fade-in"><h3>📝 자동 퀴즈 생성</h3><p>단원 평가, 형성 평가용 객관식/주관식 퀴즈를 학습 내용만 입력하면 자동으로 생성해 시간을 절약</p></div>
+                <div class="card fade-in"><h3>✍️ 시험 문제 제작 앱</h3><p>수업 자료와 핵심 키워드를 입력하면, 다양한 유형(객관식, 주관식, 서술형)의 시험 문제를 자동으로 생성하고 답안지까지 만들어주는 앱으로 평가 준비 시간을 획기적으로 단축</p></div>
+            </div>
+        </section>
+
+        <section id="tips">
+            <h2>💡 전문가 꿀팁</h2>
+            <div class="grid">
+                <div class="card fade-in">
+                    <h3>🎭 Compare Mode</h3>
+                    <p>하나의 프롬프트(명령어)를 입력하면, 두 개의 다른 AI 모델이 동시에 답변을 생성합니다. 덕분에 한번에 두 가지 서로 다른 답변을 비교하며 얻을 수 있음</p>
+                </div>
+                <div class="card fade-in">
+                    <h3>🗂️ HTML 결과물 수정</h3>
+                    <p>HTML 코드를 메모장에 붙여 넣은 후, 수정하고 싶은 글자나 줄 바꿈 등을 간단하게 수정할 수 있음</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <button id="to-top" title="맨 위로 이동">↑</button>
+
+    <footer>
+        <p>made by AI전</p>
+    </footer>
+
+    <script>
+        // 스크롤 시 요소가 나타나는 애니메이션
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('is-visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // '맨 위로 이동' 버튼
+        const toTopButton = document.getElementById('to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                toTopButton.classList.add('show');
+            } else {
+                toTopButton.classList.remove('show');
+            }
+        });
+        toTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
